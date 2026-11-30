@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4eee5">
-  <meta name="description" content="primabistudio. Progettazione e arredamento d'interni. Un nuovo studio creativo sta prendendo forma.">
+  <meta name="description" content="primabistudio. Progettazione e arredamento d'interni. Un nuovo studio creativo sta prendendo forma. Nuova apertura 2027.">
   <title>primabistudio — Nuova apertura 2027</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,383 +20,490 @@
       --orange: #d9875c;
       --ink: #292521;
       --muted: #82786e;
+      --line: rgba(112,45,61,.18);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--cream);
       color: var(--ink);
-      font-family: "DM Sans", sans-serif;
+      font-family: var(--sans);
       overflow-x: hidden;
     }
-
+    a { color: inherit; }
     .topbar {
+      min-height: 86px;
+      padding: 20px 7%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 26px 7%;
-      border-bottom: 1px solid rgba(112,45,61,.2);
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
-
     .logo {
-      font-family: "Playfair Display", serif;
-      font-size: 30px;
-      letter-spacing: -1.5px;
       color: var(--burgundy);
+      font: 600 30px/1 var(--serif);
+      letter-spacing: -1.6px;
+      white-space: nowrap;
     }
-
-    .logo span {
-      font-style: italic;
-    }
-
-    .top-note {
-      font-size: 10px;
-      letter-spacing: 2px;
+    .logo span { font-style: italic; }
+    .top-note, .eyebrow, .service-number, .contact-label, .art-index {
       text-transform: uppercase;
+      letter-spacing: 2.4px;
     }
+    .top-note { font-size: 10px; }
+    main { display: block; }
 
+    /* HERO */
     .hero {
-      min-height: 720px;
+      min-height: 700px;
       padding: 90px 8% 100px;
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
       align-items: center;
-      gap: 50px;
+      gap: clamp(35px, 5vw, 80px);
       position: relative;
+      isolation: isolate;
     }
-
+    .hero-copy { position: relative; z-index: 2; }
     .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 3px;
+      color: var(--burgundy);
       font-size: 10px;
-      color: var(--burgundy);
-      margin-bottom: 30px;
+      line-height: 1.6;
+      margin-bottom: 28px;
     }
-
     h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(52px, 6.5vw, 94px);
-      line-height: 1.08;
-      font-weight: 500;
-      letter-spacing: -3px;
-      max-width: 720px;
+      max-width: 760px;
+      font: 500 clamp(54px, 6.4vw, 94px)/1.08 var(--serif);
+      letter-spacing: -3.2px;
     }
-
-    h1 em {
-      color: var(--burgundy);
-      font-weight: 500;
-    }
-
+    h1 em { color: var(--burgundy); font-weight: 500; }
     .hero-description {
+      max-width: 430px;
+      margin-top: 30px;
+      color: var(--muted);
       font-size: 15px;
       line-height: 1.9;
-      color: var(--muted);
-      max-width: 410px;
-      margin-top: 30px;
     }
-
     .hero-art {
-      position: relative;
       height: 490px;
+      min-width: 0;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-
     .art-frame {
       position: absolute;
-      width: 310px;
-      height: 390px;
+      width: min(74%, 315px);
+      height: 78%;
       background: var(--blue);
       border-radius: 48% 48% 0 0;
-      transform: rotate(7deg);
+      transform: rotate(7deg) translate(5%, 1%);
     }
-
     .art-circle {
       position: absolute;
-      width: 235px;
-      height: 235px;
+      width: clamp(165px, 17vw, 238px);
+      aspect-ratio: 1;
       border-radius: 50%;
       background: var(--orange);
-      top: 50px;
-      right: 3%;
+      top: 8%;
+      right: 2%;
+      display: grid;
+      place-items: center;
+      z-index: 1;
     }
-
     .art-circle-inner {
-      position: absolute;
-      width: 110px;
-      height: 110px;
+      width: 47%;
+      aspect-ratio: 1;
       border-radius: 50%;
       background: var(--burgundy);
-      top: 62px;
-      left: 62px;
     }
-
     .art-arch {
       position: absolute;
-      width: 170px;
-      height: 260px;
+      width: 37%;
+      height: 54%;
       background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: 100px 100px 0 0;
-      bottom: 0;
-      left: 5%;
-      border: 1px solid rgba(112,45,61,.15);
+      bottom: 1%;
+      left: 3%;
+      overflow: hidden;
+      z-index: 2;
     }
-
     .art-arch::after {
       content: "";
       position: absolute;
-      width: 100%;
-      height: 100%;
+      width: 58%;
+      height: 65%;
+      left: 21%;
+      bottom: 0;
       background: var(--burgundy);
       border-radius: 100px 100px 0 0;
-      transform: scale(.58);
-      transform-origin: bottom;
     }
-
     .art-star {
       position: absolute;
-      font-size: 60px;
+      right: 1%;
+      bottom: 13%;
       color: var(--burgundy);
-      right: 4%;
-      bottom: 10%;
+      font-size: 58px;
+      line-height: 1;
+      z-index: 3;
     }
-
     .art-caption {
       position: absolute;
-      bottom: 10px;
-      left: 10%;
-      font-family: "Playfair Display", serif;
-      font-style: italic;
-      font-size: 13px;
+      bottom: 3%;
+      left: 8%;
+      z-index: 4;
+      font: italic 13px var(--serif);
+      color: var(--ink);
+    }
+    .art-index {
+      position: absolute;
+      top: 5%;
+      left: 4%;
+      color: var(--burgundy);
+      font-size: 9px;
+      writing-mode: vertical-rl;
+    }
+    .hero::after {
+      content: "FORMA  /  COLORE  /  IDEE";
+      position: absolute;
+      right: 2.5%;
+      bottom: 34px;
+      color: rgba(112,45,61,.55);
+      font-size: 8px;
+      letter-spacing: 2px;
+      writing-mode: vertical-rl;
     }
 
+    /* INVITO */
     .intro {
+      position: relative;
+      overflow: hidden;
       background: var(--burgundy);
       color: var(--paper);
-      padding: 110px 10%;
+      padding: 108px 10% 112px;
       text-align: center;
     }
-
-    .intro .eyebrow {
-      color: var(--blue);
+    .intro::before, .intro::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,250,242,.2);
+      border-radius: 50%;
+      pointer-events: none;
     }
-
+    .intro::before { left: -70px; top: -55px; }
+    .intro::after { right: -65px; bottom: -70px; }
+    .intro .eyebrow { color: var(--blue); margin-bottom: 30px; }
     .intro h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(42px, 5vw, 70px);
-      line-height: 1.15;
-      font-weight: 500;
-      max-width: 850px;
+      max-width: 920px;
       margin: 0 auto;
+      font: 500 clamp(42px, 5vw, 70px)/1.16 var(--serif);
+      letter-spacing: -1.5px;
     }
-
-    .intro h2 em {
-      color: var(--orange);
-    }
-
+    .intro h2 em { color: var(--orange); }
     .intro p {
-      max-width: 520px;
+      max-width: 540px;
       margin: 30px auto 0;
-      line-height: 1.9;
+      color: rgba(255,250,242,.84);
       font-size: 14px;
-      color: rgba(255,250,242,.8);
+      line-height: 1.9;
+    }
+    .intro-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-top: 34px;
+      border: 1px solid rgba(255,250,242,.5);
+      border-radius: 50%;
+      color: var(--orange);
+      font: 24px var(--serif);
     }
 
-    .services {
-      padding: 110px 8%;
-    }
-
+    /* SERVIZI */
+    .services { padding: 112px 8% 120px; }
     .section-heading {
       display: flex;
-      justify-content: space-between;
       align-items: end;
-      margin-bottom: 55px;
-      gap: 25px;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 48px;
     }
-
     .section-heading h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(38px, 5vw, 60px);
-      font-weight: 500;
+      font: 500 clamp(40px, 5vw, 64px)/1.18 var(--serif);
+      letter-spacing: -1.5px;
     }
-
     .section-heading p {
-      max-width: 280px;
+      max-width: 290px;
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 1.85;
+      padding-bottom: 8px;
     }
-
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-
     .service-card {
-      min-height: 245px;
-      padding: 32px;
-      background: var(--paper);
+      min-height: 390px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(112,45,61,.12);
-      transition: transform .3s ease;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: transform .35s ease, box-shadow .35s ease;
     }
-
     .service-card:hover {
-      transform: translateY(-7px);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(41,37,33,.07);
     }
-
+    .service-art {
+      height: 205px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-art.idea { background: #e7d8ca; }
+    .service-art.space { background: #c4d1ce; }
+    .service-art.material { background: #e6b18f; }
     .service-number {
-      font-size: 11px;
+      position: absolute;
+      top: 19px;
+      left: 22px;
+      z-index: 4;
       color: var(--burgundy);
-      letter-spacing: 2px;
+      font-size: 9px;
     }
-
-    .service-card h3 {
-      font-family: "Playfair Display", serif;
-      font-size: 27px;
-      font-weight: 500;
-      margin-bottom: 12px;
+    /* illustrazioni geometriche originali, senza immagini esterne */
+    .idea-shape {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--orange);
+      position: relative;
+      transform: translate(10px, 8px);
     }
-
-    .service-card p {
-      font-size: 12px;
-      line-height: 1.8;
-      color: var(--muted);
+    .idea-shape::before {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      left: -55px;
+      top: 35px;
+      background: var(--burgundy);
+      border-radius: 50%;
+      mix-blend-mode: multiply;
     }
-
-    .contact {
+    .idea-shape::after {
+      content: "";
+      position: absolute;
+      width: 75px;
+      height: 120px;
+      right: -28px;
+      top: -40px;
+      border: 1px solid var(--burgundy);
+      border-radius: 50% 50% 0 0;
+      transform: rotate(28deg);
+    }
+    .space-shape {
+      position: relative;
+      width: 180px;
+      height: 130px;
+      border: 1px solid var(--burgundy);
+      transform: rotate(-8deg);
+    }
+    .space-shape::before {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      left: 44px;
+      top: 18px;
+      border-radius: 50%;
       background: var(--blue);
-      padding: 100px 8%;
+      border: 1px solid var(--burgundy);
+    }
+    .space-shape::after {
+      content: "";
+      position: absolute;
+      width: 42px;
+      height: 95px;
+      right: -22px;
+      bottom: -18px;
+      background: var(--paper);
+      border: 1px solid var(--burgundy);
+      border-radius: 30px 30px 0 0;
+    }
+    .material-shape {
+      width: 160px;
+      height: 115px;
+      background: var(--paper);
+      position: relative;
+      transform: rotate(8deg);
+      box-shadow: 12px 12px 0 var(--burgundy);
+    }
+    .material-shape::before {
+      content: "";
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--blue);
+      top: -35px;
+      left: -28px;
+      border: 1px solid var(--burgundy);
+    }
+    .material-shape::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--orange);
+      right: 16px;
+      bottom: 13px;
+    }
+    .service-copy { padding: 25px 27px 29px; }
+    .service-card h3 {
+      color: var(--ink);
+      font: 500 27px/1.2 var(--serif);
+      margin-bottom: 11px;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    /* CHIUSURA */
+    .contact {
+      position: relative;
+      overflow: hidden;
+      background: var(--blue);
+      padding: 105px 8% 110px;
       text-align: center;
     }
-
-    .contact h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(42px, 5vw, 68px);
-      font-weight: 500;
-      color: var(--burgundy);
+    .contact::before {
+      content: "✳";
+      position: absolute;
+      left: 7%;
+      top: 16%;
+      color: rgba(112,45,61,.35);
+      font-size: 65px;
     }
-
+    .contact::after {
+      content: "";
+      position: absolute;
+      right: 8%;
+      bottom: -95px;
+      width: 210px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(112,45,61,.3);
+      border-radius: 50%;
+    }
+    .contact .eyebrow { margin-bottom: 24px; }
+    .contact h2 {
+      color: var(--burgundy);
+      font: 500 clamp(44px, 5vw, 70px)/1.15 var(--serif);
+      letter-spacing: -1px;
+    }
     .contact p {
-      max-width: 500px;
-      margin: 25px auto;
+      max-width: 520px;
+      margin: 24px auto;
       font-size: 14px;
       line-height: 1.9;
     }
-
     .contact-label {
       display: inline-block;
-      margin-top: 15px;
-      padding: 13px 25px;
+      margin-top: 14px;
+      padding: 14px 25px;
       border: 1px solid var(--burgundy);
       color: var(--burgundy);
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      font-size: 10px;
+      transition: background .25s ease, color .25s ease;
     }
+    .contact-label:hover { background: var(--burgundy); color: var(--paper); }
 
     footer {
+      min-height: 100px;
+      padding: 30px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
       background: var(--burgundy);
       color: var(--paper);
-      padding: 35px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
     }
+    footer .logo { color: var(--paper); font-size: 25px; }
+    footer p { color: rgba(255,250,242,.76); font-size: 10px; line-height: 1.6; }
 
-    footer .logo {
-      color: var(--paper);
-      font-size: 25px;
-    }
-
-    footer p {
-      font-size: 10px;
-      color: rgba(255,250,242,.7);
-    }
-
-    @media (max-width: 760px) {
-      .topbar {
-        padding: 20px 6%;
-      }
-
-      .top-note {
-        font-size: 8px;
-        letter-spacing: 1px;
-      }
-
+    @media (max-width: 900px) {
       .hero {
-        grid-template-columns: 1fr;
-        padding: 75px 7% 60px;
+        grid-template-columns: 1fr .8fr;
+        padding-left: 6%;
+        padding-right: 6%;
         gap: 20px;
       }
-
-      h1 {
-        font-size: 58px;
-      }
-
-      .hero-art {
-        height: 370px;
-      }
-
-      .art-frame {
-        width: 230px;
-        height: 300px;
-      }
-
-      .art-circle {
-        width: 175px;
-        height: 175px;
-      }
-
-      .art-circle-inner {
-        width: 80px;
-        height: 80px;
-        top: 48px;
-        left: 48px;
-      }
-
-      .art-arch {
-        width: 120px;
-        height: 190px;
-      }
-
-      .section-heading {
-        flex-direction: column;
-        align-items: start;
-      }
-
-      .service-grid {
+      h1 { font-size: clamp(50px, 6.5vw, 72px); }
+      .hero-art { height: 400px; }
+      .services { padding-left: 6%; padding-right: 6%; }
+      .service-grid { gap: 12px; }
+      .service-copy { padding: 22px 19px 25px; }
+    }
+    @media (max-width: 680px) {
+      .topbar { min-height: 72px; padding: 18px 6%; }
+      .logo { font-size: 26px; }
+      .top-note { font-size: 8px; letter-spacing: 1.4px; }
+      .hero {
+        min-height: auto;
         grid-template-columns: 1fr;
+        padding: 70px 7% 55px;
+        gap: 18px;
       }
-
-      .intro, .services, .contact {
-        padding: 75px 7%;
-      }
-
-      footer {
-        flex-direction: column;
-        text-align: center;
-      }
+      .eyebrow { margin-bottom: 22px; font-size: 9px; letter-spacing: 2px; }
+      h1 { font-size: clamp(49px, 12vw, 68px); line-height: 1.06; letter-spacing: -2px; }
+      .hero-description { margin-top: 23px; font-size: 14px; }
+      .hero-art { height: 340px; margin: 0 4%; }
+      .art-frame { width: 65%; height: 82%; }
+      .art-circle { width: 170px; right: 0; top: 5%; }
+      .art-arch { width: 34%; height: 53%; left: 1%; }
+      .art-star { font-size: 45px; right: 0; }
+      .art-caption { left: 5%; font-size: 12px; }
+      .hero::after { display: none; }
+      .intro { padding: 78px 7% 82px; }
+      .intro h2 { font-size: clamp(39px, 10vw, 55px); }
+      .intro p { font-size: 13px; }
+      .services { padding: 78px 7% 85px; }
+      .section-heading { display: block; margin-bottom: 32px; }
+      .section-heading h2 { font-size: 43px; }
+      .section-heading p { margin-top: 20px; }
+      .service-grid { grid-template-columns: 1fr; gap: 16px; }
+      .service-card { min-height: 0; }
+      .service-art { height: 190px; }
+      .service-copy { padding: 23px 24px 27px; }
+      .contact { padding: 80px 7% 85px; }
+      .contact::before { left: 3%; top: 7%; font-size: 42px; }
+      .contact h2 { font-size: 46px; }
+      footer { flex-direction: column; text-align: center; padding: 32px 7%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-
   <header class="topbar">
     <div class="logo">prima<span>bi</span>studio.</div>
     <div class="top-note">Nuova apertura · 2027</div>
@@ -405,15 +511,14 @@
 
   <main>
     <section class="hero">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow">Un nuovo studio creativo sta prendendo forma</div>
-
         <h1>
-          Non è ancora iniziato.<br>
+          Non è ancora<br>
+          iniziato.<br>
           Ma lo stiamo<br>
           <em>già immaginando.</em>
         </h1>
-
         <p class="hero-description">
           Le idee prendono forma molto prima dei progetti.
           Stiamo preparando uno spazio dove immaginazione,
@@ -421,29 +526,24 @@
         </p>
       </div>
 
-      <div class="hero-art" aria-label="Composizione grafica geometrica ispirata agli anni Sessanta">
+      <div class="hero-art" role="img" aria-label="Composizione geometrica ispirata al design modernista degli anni Sessanta">
+        <span class="art-index">01 — nuove prospettive</span>
         <div class="art-frame"></div>
-        <div class="art-circle">
-          <div class="art-circle-inner"></div>
-        </div>
+        <div class="art-circle"><div class="art-circle-inner"></div></div>
         <div class="art-arch"></div>
-        <div class="art-star">✳</div>
+        <div class="art-star" aria-hidden="true">✳</div>
         <div class="art-caption">Forme, idee, nuovi inizi.</div>
       </div>
     </section>
 
     <section class="intro">
       <div class="eyebrow">Il prossimo capitolo comincia qui</div>
-
-      <h2>
-        Il tuo progetto potrebbe essere
-        <em>tra i primi.</em>
-      </h2>
-
+      <h2>Il tuo progetto potrebbe essere <em>tra i primi.</em></h2>
       <p>
         Stiamo aprendo le porte a chi desidera dare forma
         a un nuovo progetto. Parliamone in anteprima.
       </p>
+      <span class="intro-mark" aria-hidden="true">✳</span>
     </section>
 
     <section class="services">
@@ -458,24 +558,33 @@
 
       <div class="service-grid">
         <article class="service-card">
-          <div class="service-number">01 / IDEE</div>
-          <div>
+          <div class="service-art idea" aria-hidden="true">
+            <span class="service-number">01 / IDEE</span>
+            <div class="idea-shape"></div>
+          </div>
+          <div class="service-copy">
             <h3>Progettazione</h3>
             <p>Ogni progetto nasce da un'intuizione e da un modo diverso di guardare gli spazi.</p>
           </div>
         </article>
 
         <article class="service-card">
-          <div class="service-number">02 / SPAZI</div>
-          <div>
+          <div class="service-art space" aria-hidden="true">
+            <span class="service-number">02 / SPAZI</span>
+            <div class="space-shape"></div>
+          </div>
+          <div class="service-copy">
             <h3>Interior design</h3>
             <p>Atmosfere, proporzioni e dettagli per dare carattere a ogni ambiente.</p>
           </div>
         </article>
 
         <article class="service-card">
-          <div class="service-number">03 / MATERIA</div>
-          <div>
+          <div class="service-art material" aria-hidden="true">
+            <span class="service-number">03 / MATERIA</span>
+            <div class="material-shape"></div>
+          </div>
+          <div class="service-copy">
             <h3>Restyling</h3>
             <p>Nuove prospettive per trasformare gli spazi e raccontare nuove storie.</p>
           </div>
@@ -490,7 +599,7 @@
         Anche se le porte del nostro studio non sono ancora aperte,
         il viaggio è già cominciato.
       </p>
-      <div class="contact-label">primabistudio · 2027</div>
+      <span class="contact-label">primabistudio · 2027</span>
     </section>
   </main>
 
@@ -499,7 +608,5 @@
     <p>Progettazione e arredamento d'interni</p>
     <p>© 2027 primabistudio</p>
   </footer>
-
 </body>
 </html>
-
