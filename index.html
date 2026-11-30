@@ -1,1 +1,505 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4eee5">
+  <meta name="description" content="primabistudio. Progettazione e arredamento d'interni. Un nuovo studio creativo sta prendendo forma.">
+  <title>primabistudio — Nuova apertura 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f4eee5;
+      --paper: #fffaf2;
+      --burgundy: #702d3d;
+      --blue: #a9bdc2;
+      --orange: #d9875c;
+      --ink: #292521;
+      --muted: #82786e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 7%;
+      border-bottom: 1px solid rgba(112,45,61,.2);
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      letter-spacing: -1.5px;
+      color: var(--burgundy);
+    }
+
+    .logo span {
+      font-style: italic;
+    }
+
+    .top-note {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 720px;
+      padding: 90px 8% 100px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 50px;
+      position: relative;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      color: var(--burgundy);
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(52px, 6.5vw, 94px);
+      line-height: 1.08;
+      font-weight: 500;
+      letter-spacing: -3px;
+      max-width: 720px;
+    }
+
+    h1 em {
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+
+    .hero-description {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 410px;
+      margin-top: 30px;
+    }
+
+    .hero-art {
+      position: relative;
+      height: 490px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-frame {
+      position: absolute;
+      width: 310px;
+      height: 390px;
+      background: var(--blue);
+      border-radius: 48% 48% 0 0;
+      transform: rotate(7deg);
+    }
+
+    .art-circle {
+      position: absolute;
+      width: 235px;
+      height: 235px;
+      border-radius: 50%;
+      background: var(--orange);
+      top: 50px;
+      right: 3%;
+    }
+
+    .art-circle-inner {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      top: 62px;
+      left: 62px;
+    }
+
+    .art-arch {
+      position: absolute;
+      width: 170px;
+      height: 260px;
+      background: var(--paper);
+      border-radius: 100px 100px 0 0;
+      bottom: 0;
+      left: 5%;
+      border: 1px solid rgba(112,45,61,.15);
+    }
+
+    .art-arch::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--burgundy);
+      border-radius: 100px 100px 0 0;
+      transform: scale(.58);
+      transform-origin: bottom;
+    }
+
+    .art-star {
+      position: absolute;
+      font-size: 60px;
+      color: var(--burgundy);
+      right: 4%;
+      bottom: 10%;
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10%;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    .intro {
+      background: var(--burgundy);
+      color: var(--paper);
+      padding: 110px 10%;
+      text-align: center;
+    }
+
+    .intro .eyebrow {
+      color: var(--blue);
+    }
+
+    .intro h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 5vw, 70px);
+      line-height: 1.15;
+      font-weight: 500;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .intro h2 em {
+      color: var(--orange);
+    }
+
+    .intro p {
+      max-width: 520px;
+      margin: 30px auto 0;
+      line-height: 1.9;
+      font-size: 14px;
+      color: rgba(255,250,242,.8);
+    }
+
+    .services {
+      padding: 110px 8%;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 55px;
+      gap: 25px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 500;
+    }
+
+    .section-heading p {
+      max-width: 280px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      min-height: 245px;
+      padding: 32px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(112,45,61,.12);
+      transition: transform .3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .service-number {
+      font-size: 11px;
+      color: var(--burgundy);
+      letter-spacing: 2px;
+    }
+
+    .service-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .contact {
+      background: var(--blue);
+      padding: 100px 8%;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 500;
+      color: var(--burgundy);
+    }
+
+    .contact p {
+      max-width: 500px;
+      margin: 25px auto;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .contact-label {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 25px;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--burgundy);
+      color: var(--paper);
+      padding: 35px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer .logo {
+      color: var(--paper);
+      font-size: 25px;
+    }
+
+    footer p {
+      font-size: 10px;
+      color: rgba(255,250,242,.7);
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 20px 6%;
+      }
+
+      .top-note {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7% 60px;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 58px;
+      }
+
+      .hero-art {
+        height: 370px;
+      }
+
+      .art-frame {
+        width: 230px;
+        height: 300px;
+      }
+
+      .art-circle {
+        width: 175px;
+        height: 175px;
+      }
+
+      .art-circle-inner {
+        width: 80px;
+        height: 80px;
+        top: 48px;
+        left: 48px;
+      }
+
+      .art-arch {
+        width: 120px;
+        height: 190px;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro, .services, .contact {
+        padding: 75px 7%;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">prima<span>bi</span>studio.</div>
+    <div class="top-note">Nuova apertura · 2027</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Un nuovo studio creativo sta prendendo forma</div>
+
+        <h1>
+          Non è ancora iniziato.<br>
+          Ma lo stiamo<br>
+          <em>già immaginando.</em>
+        </h1>
+
+        <p class="hero-description">
+          Le idee prendono forma molto prima dei progetti.
+          Stiamo preparando uno spazio dove immaginazione,
+          ricerca e interior design si incontrano.
+        </p>
+      </div>
+
+      <div class="hero-art" aria-label="Composizione grafica geometrica ispirata agli anni Sessanta">
+        <div class="art-frame"></div>
+        <div class="art-circle">
+          <div class="art-circle-inner"></div>
+        </div>
+        <div class="art-arch"></div>
+        <div class="art-star">✳</div>
+        <div class="art-caption">Forme, idee, nuovi inizi.</div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="eyebrow">Il prossimo capitolo comincia qui</div>
+
+      <h2>
+        Il tuo progetto potrebbe essere
+        <em>tra i primi.</em>
+      </h2>
+
+      <p>
+        Stiamo aprendo le porte a chi desidera dare forma
+        a un nuovo progetto. Parliamone in anteprima.
+      </p>
+    </section>
+
+    <section class="services">
+      <div class="section-heading">
+        <h2>Immaginare.<br>Progettare. Creare.</h2>
+        <p>
+          Un nuovo modo di pensare gli spazi,
+          attraverso idee, materiali e visioni
+          che prendono forma.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-number">01 / IDEE</div>
+          <div>
+            <h3>Progettazione</h3>
+            <p>Ogni progetto nasce da un'intuizione e da un modo diverso di guardare gli spazi.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">02 / SPAZI</div>
+          <div>
+            <h3>Interior design</h3>
+            <p>Atmosfere, proporzioni e dettagli per dare carattere a ogni ambiente.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">03 / MATERIA</div>
+          <div>
+            <h3>Restyling</h3>
+            <p>Nuove prospettive per trasformare gli spazi e raccontare nuove storie.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="eyebrow">Ci stiamo preparando</div>
+      <h2>Le idee non aspettano.</h2>
+      <p>
+        Anche se le porte del nostro studio non sono ancora aperte,
+        il viaggio è già cominciato.
+      </p>
+      <div class="contact-label">primabistudio · 2027</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">prima<span>bi</span>studio.</div>
+    <p>Progettazione e arredamento d'interni</p>
+    <p>© 2027 primabistudio</p>
+  </footer>
+
+</body>
+</html>
+
