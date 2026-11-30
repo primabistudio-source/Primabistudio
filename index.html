@@ -434,18 +434,129 @@
     }
     .contact-label:hover { background: var(--burgundy); color: var(--paper); }
 
+    /* NUOVA APERTURA */
+    .opening-banner {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      padding: 48px 8%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--ink);
+      background: var(--orange);
+    }
+    .opening-inner { position: relative; z-index: 1; }
+    .opening-kicker {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--burgundy);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .opening-title {
+      font: 600 clamp(48px, 8vw, 112px)/.92 var(--serif);
+      letter-spacing: -3px;
+    }
+    .opening-year {
+      color: var(--burgundy);
+      font: italic 600 clamp(76px, 13vw, 170px)/.95 var(--serif);
+      letter-spacing: -5px;
+    }
+    .opening-caption {
+      display: block;
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .opening-star {
+      position: absolute;
+      right: 7%;
+      bottom: -55px;
+      color: rgba(255,250,242,.38);
+      font-size: 230px;
+      line-height: 1;
+    }
+
+    /* FORM CONTATTI */
+    .lead-form {
+      width: min(100%, 760px);
+      margin: 42px auto 0;
+      text-align: left;
+      display: grid;
+      gap: 18px;
+    }
+    .lead-form label {
+      display: grid;
+      gap: 8px;
+      color: var(--paper);
+      font-size: 12px;
+      letter-spacing: .4px;
+    }
+    .lead-form label span {
+      display: inline;
+      color: rgba(255,250,242,.62);
+      font-size: 10px;
+    }
+    .lead-form input, .lead-form textarea {
+      width: 100%;
+      border: 1px solid rgba(255,250,242,.35);
+      border-radius: 0;
+      background: rgba(255,250,242,.08);
+      color: var(--paper);
+      padding: 14px 15px;
+      font: 13px var(--sans);
+      outline: none;
+    }
+    .lead-form input::placeholder, .lead-form textarea::placeholder {
+      color: rgba(255,250,242,.55);
+    }
+    .lead-form input:focus, .lead-form textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 2px rgba(217,135,92,.18);
+    }
+    .lead-form textarea { resize: vertical; min-height: 112px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      justify-self: center;
+      margin-top: 6px;
+      padding: 15px 25px;
+      border: 1px solid var(--orange);
+      background: var(--orange);
+      color: var(--burgundy);
+      font: 600 11px var(--sans);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .form-submit:hover { background: transparent; color: var(--paper); }
+    .form-submit span { margin-left: 12px; font-size: 16px; }
+    .form-privacy {
+      margin: 0 !important;
+      text-align: center;
+      font-size: 10px !important;
+      color: rgba(255,250,242,.58) !important;
+    }
+
     footer {
-      min-height: 100px;
-      padding: 30px 8%;
-      display: flex;
+      padding: 42px 8%;
+      display: grid;
+      grid-template-columns: 1.1fr 2fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 22px;
+      gap: 36px;
       background: var(--burgundy);
       color: var(--paper);
     }
     footer .logo { color: var(--paper); font-size: 25px; }
-    footer p { color: rgba(255,250,242,.76); font-size: 10px; line-height: 1.6; }
+    footer p, footer a { color: rgba(255,250,242,.78); font-size: 10px; line-height: 1.8; text-decoration: none; }
+    .footer-brand > p { margin-top: 9px; }
+    .instagram-link { display: inline-block; margin-top: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .footer-contacts { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 22px; }
+    .footer-contacts strong { color: var(--paper); font-weight: 600; }
+    .copyright { white-space: nowrap; }
 
     @media (max-width: 900px) {
       .hero {
@@ -480,9 +591,20 @@
       .art-star { font-size: 45px; right: 0; }
       .art-caption { left: 5%; font-size: 12px; }
       .hero::after { display: none; }
+      .opening-banner { min-height: 245px; padding: 42px 7%; }
+      .opening-title { font-size: clamp(43px, 12vw, 70px); letter-spacing: -2px; }
+      .opening-year { font-size: clamp(78px, 22vw, 118px); }
+      .opening-caption { font-size: 9px; letter-spacing: 1.4px; }
+      .opening-star { right: -25px; bottom: -40px; font-size: 150px; }
       .intro { padding: 78px 7% 82px; }
       .intro h2 { font-size: clamp(39px, 10vw, 55px); }
       .intro p { font-size: 13px; }
+      .lead-form { margin-top: 32px; gap: 15px; }
+      .form-row { grid-template-columns: 1fr; gap: 15px; }
+      .lead-form input, .lead-form textarea { padding: 13px; }
+      footer { display: flex; flex-direction: column; text-align: center; padding: 34px 7%; gap: 25px; }
+      .footer-contacts { grid-template-columns: 1fr; gap: 15px; }
+      .copyright { white-space: normal; }
       .services { padding: 78px 7% 85px; }
       .section-heading { display: block; margin-bottom: 32px; }
       .section-heading h2 { font-size: 43px; }
@@ -536,6 +658,17 @@
       </div>
     </section>
 
+
+    <section class="opening-banner" aria-label="Nuova apertura 2027">
+      <div class="opening-inner">
+        <span class="opening-kicker">Segna questo inizio</span>
+        <div class="opening-title">NUOVA<br class="opening-mobile-break"> APERTURA</div>
+        <div class="opening-year">2027</div>
+        <span class="opening-caption">primabistudio sta prendendo forma.</span>
+      </div>
+      <span class="opening-star" aria-hidden="true">✳</span>
+    </section>
+
     <section class="intro">
       <div class="eyebrow">Il prossimo capitolo comincia qui</div>
       <h2>Il tuo progetto potrebbe essere <em>tra i primi.</em></h2>
@@ -543,6 +676,35 @@
         Stiamo aprendo le porte a chi desidera dare forma
         a un nuovo progetto. Parliamone in anteprima.
       </p>
+
+      <form class="lead-form" action="https://formsubmit.co/INSERISCI-QUI-LA-TUA-EMAIL" method="POST">
+        <input type="hidden" name="_subject" value="Nuova richiesta dal sito primabistudio">
+        <input type="hidden" name="_captcha" value="true">
+        <div class="form-row">
+          <label>Nome
+            <input type="text" name="nome" autocomplete="given-name" placeholder="Il tuo nome" required>
+          </label>
+          <label>Cognome
+            <input type="text" name="cognome" autocomplete="family-name" placeholder="Il tuo cognome" required>
+          </label>
+        </div>
+        <label>Indirizzo e-mail
+          <input type="email" name="email" autocomplete="email" placeholder="nome@email.it" required>
+        </label>
+        <label>Raccontaci il tuo progetto
+          <textarea name="messaggio" rows="4" placeholder="Da dove vorresti iniziare?" required></textarea>
+        </label>
+        <div class="form-row">
+          <label>Numero di telefono <span>(facoltativo)</span>
+            <input type="tel" name="telefono" autocomplete="tel" placeholder="Il tuo numero">
+          </label>
+          <label>CAP <span>(facoltativo)</span>
+            <input type="text" name="cap" inputmode="numeric" autocomplete="postal-code" placeholder="Es. 25062">
+          </label>
+        </div>
+        <button type="submit" class="form-submit">Invia la tua richiesta <span aria-hidden="true">↗</span></button>
+        <p class="form-privacy">I tuoi dati saranno utilizzati esclusivamente per ricontattarti in merito alla tua richiesta.</p>
+      </form>
       <span class="intro-mark" aria-hidden="true">✳</span>
     </section>
 
@@ -604,9 +766,17 @@
   </main>
 
   <footer>
-    <div class="logo">prima<span>bi</span>studio.</div>
-    <p>Progettazione e arredamento d'interni</p>
-    <p>© 2027 primabistudio</p>
+    <div class="footer-brand">
+      <div class="logo">prima<span>bi</span>studio.</div>
+      <p>Progettazione e arredamento d'interni</p>
+      <a class="instagram-link" href="https://www.instagram.com/primabi.studio/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+    <div class="footer-contacts">
+      <p><strong>Studio</strong><br>Via della Stella 112<br>Concesio · 25062 Brescia</p>
+      <p><strong>Architetto Giada</strong><br><a href="tel:+393389979380">338 997 9380</a></p>
+      <p><strong>Interior designer Simona</strong><br><a href="tel:+393396553247">339 655 3247</a></p>
+    </div>
+    <p class="copyright">© 2027 primabistudio</p>
   </footer>
 </body>
 </html>
